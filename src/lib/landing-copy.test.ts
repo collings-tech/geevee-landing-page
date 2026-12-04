@@ -33,7 +33,7 @@ describe("landing page access wording", () => {
   });
 
   it("removes 'sales' from the main subtitle", () => {
-    expect(read("src/routes/index.tsx")).toContain("Your AI-powered assistant built for real estate.");
+    expect(read("src/routes/index.tsx")).toContain("Your AI workforce built for real estate.");
     // The site description (meta) uses the founder-supplied "sales assistant" wording; on-page copy does not.
     for (const file of landingFiles) {
       expect(read(file)).not.toMatch(/>\s*Your AI-powered sales assistant/i);

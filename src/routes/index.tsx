@@ -81,7 +81,7 @@ function Index() {
             <h1 className="font-display text-5xl font-extrabold leading-[1.12] sm:text-7xl lg:text-8xl">
               <FitText as="span" className="block">GeeVee works.</FitText><FitText as="span" className="block text-primary">You approve.</FitText>
             </h1>
-            <FitText as="p" minScale={0.78} className="mt-6 text-xl font-semibold leading-8 tracking-tight sm:text-2xl">Your AI-powered assistant built for real estate.</FitText>
+            <FitText as="p" minScale={0.78} className="mt-6 text-xl font-semibold leading-8 tracking-tight sm:text-2xl">Your AI workforce built for real estate.</FitText>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">GeeVee works proactively in the background, identifying opportunities, matching buyers to properties, preparing reports, managing follow-ups and turning your conversations into action.</p>
             <p className="mt-3 text-base font-semibold text-foreground sm:text-lg">The work is prepared. You stay in control.</p>
             <div className="mt-7"><EarlyAccessCTA /></div>
