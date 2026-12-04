@@ -54,13 +54,10 @@ export function MorningBriefingPreview() {
       </ul>
 
       <div className="mt-5 flex items-center justify-between gap-3 pt-1">
-        <a
-          href="#apply"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-deep px-4 py-3 text-sm font-semibold text-card transition hover:bg-teal-deep/90"
-        >
+        <div className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-deep px-4 py-3 text-sm font-semibold text-card">
           Review prepared tasks
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </a>
+        </div>
       </div>
     </div>
   );

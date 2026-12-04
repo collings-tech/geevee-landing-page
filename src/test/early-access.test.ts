@@ -8,9 +8,6 @@ describe("Agent signup validation", () => {
       email: "caleb@collings.com.au",
       phone: "+61 412 345 678",
       agency_name: "Collings Real Estate",
-      role: "Sales Agent",
-      current_crm: "Rex",
-      agency_size: "6 to 15 agents",
       accepted_terms: true,
       marketing_consent: true,
     });
@@ -23,7 +20,6 @@ describe("Agent signup validation", () => {
       email: "not-an-email",
       phone: "123",
       agency_name: "",
-      role: "",
       accepted_terms: false,
       marketing_consent: false,
     });
@@ -34,7 +30,6 @@ describe("Agent signup validation", () => {
       expect(fields).toContain("email");
       expect(fields).toContain("phone");
       expect(fields).toContain("agency_name");
-      expect(fields).toContain("role");
       expect(fields).toContain("accepted_terms");
     }
   });

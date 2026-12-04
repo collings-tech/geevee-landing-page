@@ -34,8 +34,9 @@ describe("landing page access wording", () => {
 
   it("removes 'sales' from the main subtitle", () => {
     expect(read("src/routes/index.tsx")).toContain("Your AI-powered assistant built for real estate.");
+    // The site description (meta) uses the founder-supplied "sales assistant" wording; on-page copy does not.
     for (const file of landingFiles) {
-      expect(read(file)).not.toMatch(/AI-powered sales assistant/i);
+      expect(read(file)).not.toMatch(/>\s*Your AI-powered sales assistant/i);
     }
   });
 
@@ -57,22 +58,18 @@ describe("waitlist validation", () => {
       email: "alex@agency.com.au",
       phone: "",
       agency_name: "Harbour Realty",
-      role: "Sales Agent",
-      current_crm: "",
-      agency_size: "",
       accepted_terms: true,
       marketing_consent: false,
     });
     expect(result.success).toBe(true);
   });
 
-  it("rejects submissions without role or Terms acceptance", () => {
+  it("rejects submissions without Terms acceptance", () => {
     const result = earlyAccessSchema.safeParse({
       name: "Alex Taylor",
       email: "alex@agency.com.au",
       phone: "",
       agency_name: "Harbour Realty",
-      role: "",
       accepted_terms: false,
       marketing_consent: false,
     });

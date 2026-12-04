@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { AGENCY_SIZE_OPTIONS, ROLE_OPTIONS, earlyAccessSchema } from "@/lib/early-access";
+import { earlyAccessSchema } from "@/lib/early-access";
+import { FitText } from "@/components/FitText";
 
 const perks = [
   "Proactive seller and buyer opportunities surfaced from your database",
@@ -21,9 +22,6 @@ export function AgentSignupForm() {
     email: "",
     phone: "",
     agency_name: "",
-    role: "",
-    current_crm: "",
-    agency_size: "",
     accepted_terms: false,
     marketing_consent: false,
   });
@@ -31,8 +29,8 @@ export function AgentSignupForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   const updateText =
-    (key: "name" | "email" | "phone" | "agency_name" | "role" | "current_crm" | "agency_size") =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    (key: "name" | "email" | "phone" | "agency_name") =>
+    (e: React.ChangeEvent<HTMLInputElement>) => {
       setForm((prev) => ({ ...prev, [key]: e.target.value }));
       if (errors[key]) setErrors((prev) => ({ ...prev, [key]: "" }));
     };
@@ -64,9 +62,6 @@ export function AgentSignupForm() {
       email: parsed.data.email,
       phone: parsed.data.phone,
       agency_name: parsed.data.agency_name,
-      role: parsed.data.role,
-      current_crm: parsed.data.current_crm || null,
-      agency_size: parsed.data.agency_size || null,
       accepted_terms: parsed.data.accepted_terms,
       marketing_consent: parsed.data.marketing_consent,
     });
@@ -95,9 +90,9 @@ export function AgentSignupForm() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Early access
               </p>
-              <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              <FitText as="h3" className="mt-3 font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 GeeVee works. You approve.
-              </h3>
+              </FitText>
               <ul className="mt-7 space-y-3.5">
                 {perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-3 text-sm font-medium text-foreground sm:text-base">
@@ -168,29 +163,6 @@ export function AgentSignupForm() {
                     <label htmlFor="agency_name" className="text-sm font-semibold text-foreground">Agency name *</label>
                     <input id="agency_name" className={inputClass} placeholder="Your real estate agency" autoComplete="organization" value={form.agency_name} onChange={updateText("agency_name")} maxLength={150} required />
                     {errors["agency_name"] && <p className="mt-1.5 text-sm text-destructive">{errors["agency_name"]}</p>}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="role" className="text-sm font-semibold text-foreground">Your role *</label>
-                  <select id="role" className={inputClass} value={form.role} onChange={updateText("role")} required>
-                    <option value="">Select your role</option>
-                    {ROLE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
-                  </select>
-                  {errors["role"] && <p className="mt-1.5 text-sm text-destructive">{errors["role"]}</p>}
-                </div>
-
-                <div className="grid items-end gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="current_crm" className="text-sm font-semibold text-foreground">Current CRM <span className="font-normal text-muted-foreground">(optional)</span></label>
-                    <input id="current_crm" className={inputClass} placeholder="Your current CRM" value={form.current_crm} onChange={updateText("current_crm")} maxLength={100} />
-                  </div>
-                  <div>
-                    <label htmlFor="agency_size" className="text-sm font-semibold text-foreground">Number of agents in your agency <span className="font-normal text-muted-foreground">(optional)</span></label>
-                    <select id="agency_size" className={inputClass} value={form.agency_size} onChange={updateText("agency_size")}>
-                      <option value="">Select agency size</option>
-                      {AGENCY_SIZE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
-                    </select>
                   </div>
                 </div>
 

@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "GeeVee is your AI-powered assistant built for real estate. It works proactively in the background, identifying opportunities, matching buyers to properties, preparing reports, managing follow-ups and turning conversations into action. Join the waitlist.",
+          "Your AI-powered sales assistant built for real estate. GeeVee works. You approve.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

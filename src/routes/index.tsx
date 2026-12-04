@@ -10,8 +10,9 @@ import { WorkflowShowcase } from "@/components/WorkflowShowcase";
 import { AgentSignupForm } from "@/components/AgentSignupForm";
 import { EarlyAccessCTA } from "@/components/EarlyAccessCTA";
 import { LandingFAQ } from "@/components/LandingFAQ";
+import { FitText } from "@/components/FitText";
 
-const description = "GeeVee is your AI-powered assistant built for real estate. It works proactively in the background, identifying opportunities, matching buyers to properties, preparing reports, managing follow-ups and turning conversations into action. Join the waitlist.";
+const description = "Your AI-powered sales assistant built for real estate. GeeVee works. You approve.";
 const shareUrl = new URL(shareImage.url, "https://id-preview--59322ed5-e3c4-4294-8683-3bcab9d21ad8.lovable.app").href;
 
 export const Route = createFileRoute("/")({
@@ -78,9 +79,9 @@ function Index() {
         <section id="hero" className="bg-card px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-20">
           <div className="mx-auto max-w-6xl animate-rise">
             <h1 className="font-display text-5xl font-extrabold leading-[1.12] sm:text-7xl lg:text-8xl">
-              <span className="block">GeeVee works.</span><span className="block text-primary">You approve.</span>
+              <FitText as="span" className="block">GeeVee works.</FitText><FitText as="span" className="block text-primary">You approve.</FitText>
             </h1>
-            <p className="mt-6 text-xl font-semibold leading-8 sm:text-2xl">Your AI-powered assistant built for real estate.</p>
+            <FitText as="p" minScale={0.78} className="mt-6 text-xl font-semibold leading-8 tracking-tight sm:text-2xl">Your AI-powered assistant built for real estate.</FitText>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">GeeVee works proactively in the background, identifying opportunities, matching buyers to properties, preparing reports, managing follow-ups and turning your conversations into action.</p>
             <p className="mt-3 text-base font-semibold text-foreground sm:text-lg">The work is prepared. You stay in control.</p>
             <div className="mt-7"><EarlyAccessCTA /></div>
@@ -91,7 +92,7 @@ function Index() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Done for you. Ready to approve.</p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-5xl">Wake up to work already done.</h2>
+              <FitText className="mt-4 font-display text-3xl font-extrabold sm:text-5xl">Wake up to work already done.</FitText>
               <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">Your morning briefing isn’t another to-do list. GeeVee prepares buyer responses, CMA reports, weekly vendor updates and listing documents overnight so you start the day reviewing finished work, not starting from scratch.</p>
             </div>
             <MorningBriefingPreview />
@@ -104,7 +105,7 @@ function Index() {
               <OpportunityIntelligencePreview />
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Your next deal could already be in your database.</h2>
+              <FitText className="font-display text-3xl font-extrabold sm:text-5xl">Your next deal could already be in your database.</FitText>
               <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">GeeVee is designed to continuously analyse your database, property information and customer activity to uncover opportunities you might otherwise miss.</p>
               <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">From identifying potential sellers to matching buyers with properties, GeeVee helps you stay ahead of your next deal.</p>
               <p className="mt-4 text-base font-semibold text-foreground sm:text-lg">More opportunities. Less manual work.</p>
@@ -115,7 +116,7 @@ function Index() {
         <section id="just-ask" className="border-t border-border/70 bg-surface/65 px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
             <div>
-              <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Stay in the conversation.</h2>
+              <FitText className="font-display text-3xl font-extrabold sm:text-5xl">Stay in the conversation.</FitText>
               <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">On a buyer call or in a vendor meeting, focus on the people in front of you instead of typing notes or assigning tasks. GeeVee captures the details from your conversations and turns them into follow-ups, reports and paperwork ready for your approval.</p>
             </div>
             <DemoVideo />
@@ -131,7 +132,7 @@ function Index() {
               <p className="px-2 pt-2 text-center text-xs text-muted-foreground">Illustrative product preview. System integrations are in development.</p>
             </div>
             <div>
-              <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Built to work with your business.</h2>
+              <FitText className="font-display text-3xl font-extrabold sm:text-5xl">Built to work with your business.</FitText>
               <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">GeeVee is being designed to work alongside your existing real estate systems, connecting your conversations, customer relationships, property intelligence and daily workflows.</p>
               <p className="mt-4 text-base font-semibold leading-7 text-foreground sm:text-lg">A smarter way to work, without having to rebuild your business around another piece of software.</p>
             </div>
@@ -157,7 +158,7 @@ function Index() {
         <section id="founder" className="border-t border-border/70 bg-card px-5 py-20 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <div className="max-w-3xl">
-              <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Built from real estate experience.</h2>
+              <FitText className="font-display text-3xl font-extrabold sm:text-5xl">Built from real estate experience.</FitText>
             <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">GeeVee was founded by Christian Gravias, a real estate entrepreneur with 13 years of industry experience.</p>
             <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">Having experienced firsthand the challenges of prospecting, managing buyers, building relationships and running a real estate business, he set out to rethink how agents work.</p>
             <p className="mt-4 text-base font-semibold leading-7 text-foreground sm:text-lg">GeeVee is being built around the realities of real estate, not just the possibilities of artificial intelligence.</p>

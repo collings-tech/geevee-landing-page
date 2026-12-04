@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FitText } from "@/components/FitText";
 
 const questions = [
   { question: "Do I need to tell GeeVee what to do?", answer: "No. GeeVee works proactively in the background across your database, calls, meetings and enquiries. It identifies opportunities, prepares the work and brings items to you for approval." },
@@ -14,7 +15,7 @@ export function LandingFAQ() {
   return (
     <section id="faq" className="border-t border-border/70 bg-card px-5 py-20 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-3xl">
-        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">A few things you might be wondering.</h2>
+        <FitText className="font-display text-3xl font-extrabold sm:text-4xl">A few things you might be wondering.</FitText>
         <Accordion type="single" collapsible className="mt-8">
           {questions.map(({ question, answer }) => (
             <AccordionItem key={question} value={question}>

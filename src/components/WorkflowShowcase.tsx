@@ -1,5 +1,6 @@
 import { EarlyAccessCTA } from "@/components/EarlyAccessCTA";
 import { Button } from "@/components/ui/button";
+import { FitText } from "@/components/FitText";
 import { useState } from "react";
 import voiceNote from "@/assets/geevee-voice-note.jpg.asset.json";
 import sellerOpportunities from "@/assets/geevee-seller-opportunities.jpg.asset.json";
@@ -67,9 +68,9 @@ export function WorkflowShowcase() {
     <section id="workflows" className="scroll-mt-20 border-t border-border/70 bg-surface/65 px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">
+          <FitText className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">
             See what GeeVee prepares across your day.
-          </h2>
+          </FitText>
           <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
             From seller signals and buyer matching to offers and open home follow-ups, GeeVee prepares the next step in the background and brings it to you for approval.
           </p>
@@ -102,9 +103,9 @@ export function WorkflowShowcase() {
           className="mt-7 grid items-center gap-8 rounded-3xl border border-border bg-card p-5 shadow-stage sm:p-8 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12 lg:p-10"
         >
           <div className="space-y-4">
-            <h3 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-foreground sm:text-4xl">
+            <FitText as="h3" className="font-display text-2xl font-extrabold tracking-[-0.025em] text-foreground sm:text-4xl">
               {active.headline}
-            </h3>
+            </FitText>
             <p className="text-base leading-7 text-muted-foreground sm:text-lg">{active.copy}</p>
             <div className="pt-2">
               <EarlyAccessCTA />

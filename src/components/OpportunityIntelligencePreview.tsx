@@ -5,13 +5,13 @@ const opportunities = [
     count: 7,
   },
   {
-    title: "New buyer-property matches",
+    title: "New buyer and property matches",
     detail: "Matched against existing property stock",
     count: 12,
   },
   {
     title: "Buyers ready to re-engage",
-    detail: "Follow-ups prepared for review",
+    detail: "Follow ups prepared for review",
     count: 5,
   },
   {
