@@ -112,7 +112,7 @@ export function AgentSignupForm() {
               <p>
                 For information about how we handle your personal information and your privacy rights, please refer to our{" "}
                 <Link to="/privacy" className="text-primary underline underline-offset-4">Privacy Policy</Link> or contact{" "}
-                <a href="mailto:hello@geevee.com" className="text-primary underline underline-offset-4">hello@geevee.com</a>.
+                <a href="mailto:hello@geevee.app" className="text-primary underline underline-offset-4">hello@geevee.app</a>.
               </p>
             </div>
           </div>

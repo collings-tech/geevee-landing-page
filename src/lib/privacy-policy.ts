@@ -17,7 +17,7 @@ export const PRIVACY_POLICY_META = {
   effectiveDate: "6 December 2026",
   version: "1.0",
   operator: "Collings Media Pty Ltd as trustee for the Collings Media Unit Trust (ABN 88 300 448 325)",
-  email: "hello@geevee.com",
+  email: "hello@geevee.app",
 } as const;
 
 export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
@@ -541,7 +541,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
           "Relevant promotional offers.",
         ],
         closingParagraphs: [
-          "You may unsubscribe from marketing communications using the unsubscribe facility provided or by contacting hello@geevee.com.",
+          "You may unsubscribe from marketing communications using the unsubscribe facility provided or by contacting hello@geevee.app.",
           "We may continue to send essential service, account, security and legal communications where necessary.",
         ],
       },

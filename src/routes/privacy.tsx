@@ -123,8 +123,8 @@ function PrivacyPolicyPage() {
               <p>Australia</p>
               <p className="pt-2">
                 Email:{" "}
-                <a href="mailto:hello@geevee.com" className="text-primary underline underline-offset-4">
-                  hello@geevee.com
+                <a href="mailto:hello@geevee.app" className="text-primary underline underline-offset-4">
+                  hello@geevee.app
                 </a>
               </p>
             </address>
