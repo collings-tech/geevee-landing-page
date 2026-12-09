@@ -184,6 +184,8 @@ function Index() {
           </div>
           <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground sm:items-end">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <Link to="/insights" className="hover:text-primary">Insights</Link>
+              <span aria-hidden="true">|</span>
               <Link to="/privacy" className="hover:text-primary">Privacy Policy</Link>
               <span aria-hidden="true">|</span>
               <Link to="/terms" className="hover:text-primary">Terms of Use</Link>

@@ -50,6 +50,24 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Collings AI SEO publish API + sitemap (src/lib/server/*). Each returns
+      // null for requests that aren't theirs, so page rendering is unaffected;
+      // a failure here answers 500 JSON instead of taking down the page.
+      try {
+        const { handleInsightsApi } = await import("./lib/server/insights-api");
+        const apiResponse = await handleInsightsApi(request);
+        if (apiResponse) return apiResponse;
+        const { handleSitemapApi } = await import("./lib/server/sitemap-api");
+        const sitemapResponse = await handleSitemapApi(request);
+        if (sitemapResponse) return sitemapResponse;
+      } catch (apiError) {
+        console.error("insights-api error", apiError);
+        return new Response(JSON.stringify({ error: "internal_error" }), {
+          status: 500,
+          headers: { "content-type": "application/json" },
+        });
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
